@@ -1,8 +1,14 @@
-# Motor de decisiones probabilísticas (Ocio Nocturno)
+# Nightlife Routing
 
-Demo local en TypeScript para el equipo de una discoteca o promotora. A partir de un correo, propone qué departamento debería atenderlo, destaca las emociones expresadas y redacta una respuesta editable. Puedes probar el recorrido con ejemplos de listas de RRPP, mesas VIP, producción, accesibilidad y cobros duplicados.
+Una duda sobre una mesa VIP y una petición para hablar en privado con seguridad pueden llegar al mismo buzón. Esta demo muestra cómo una sala o promotora puede distinguir esos casos y preparar una primera respuesta.
+
+[Ver el vídeo de la demo](https://nightlife-decision-engine.vercel.app/)
 
 ![Correo de ejemplo procesado en cuatro pasos: mensaje, asignación a Sala y seguridad con un 87 %, análisis de tono y borrador de respuesta.](docs/ejemplo-procesado.png)
+
+En la captura, una asistente cuenta lo que le ocurrió en la sala y pide hablar en privado. El motor propone **Sala y seguridad** con un **87 %** para ese mensaje concreto. También señala fragmentos que ayudan a interpretar el tono y escribe un borrador que el equipo puede editar. La demo trabaja con el mensaje que introduces y deja el envío en manos del equipo.
+
+**¿Quieres probar este flujo con el buzón de tu sala?** Cuéntame qué consultas recibís y quién las atiende hoy. [Contactar por LinkedIn](https://www.linkedin.com/in/mdwarx)
 
 ## Ejecutar en local
 
