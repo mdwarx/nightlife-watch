@@ -5,7 +5,7 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {choices,emotions,isEmotion,parseAnswer,record} from './clasificacion/model.js';
 const assets = new Map([
-  ['/', ['vigilancia/index.html','text/html']], ['/guardia',['vigilancia/index.html','text/html']], ['/monitor.css',['vigilancia/style.css','text/css']], ['/monitor.js',['dist/vigilancia/ui.js','text/javascript']], ['/zones.js',['dist/vigilancia/zones.js','text/javascript']], ['/correo', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
+  ['/', ['vigilancia/index.html','text/html']], ['/guardia',['vigilancia/index.html','text/html']], ['/monitor.css',['vigilancia/style.css','text/css']], ['/monitor.js',['dist/vigilancia/ui.js','text/javascript']], ['/connections.js',['dist/vigilancia/connections.js','text/javascript']], ['/zones.js',['dist/vigilancia/zones.js','text/javascript']], ['/correo', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
   ['/cost.js',['dist/clasificacion/cost.js','text/javascript']],
   ['/ui.js',['dist/clasificacion/ui.js','text/javascript']], ['/clasificacion/model.js',['dist/clasificacion/model.js','text/javascript']], ['/model.js',['dist/clasificacion/model.js','text/javascript']],
   ['/inter.woff2',['node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','font/woff2']]
