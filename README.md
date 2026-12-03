@@ -4,7 +4,7 @@ Demo local de supervisión para salas de ocio nocturno. Muestra pista, guardarro
 
 ## Probar la demo
 
-Con Node.js 26, ejecuta `npm ci`, copia `.env.example` a `.env`, configura `OPENAI_API_KEY` con acceso a Decisions y ejecuta `npm run dev`. Abre http://localhost:4184 y abre también uno de los puestos de seguridad. Selecciona una escena simulada o un vídeo local autorizado y pulsa **Iniciar supervisión**. El análisis consume API hasta que lo detengas. La simulación no fuerza la respuesta del modelo.
+Con Node.js 26, ejecuta `npm ci`, copia `.env.example` a `.env`, configura `OPENAI_API_KEY` con acceso a Decisions y ejecuta `npm run dev`. Abre http://localhost:4184 y abre también uno de los puestos de seguridad. Las tres cámaras reproducen clips de animación originales incluidos en el repositorio. Pulsa **Iniciar supervisión**. El análisis consume API hasta que lo detengas. La simulación no fuerza la respuesta del modelo.
 
 ## Qué se prueba
 

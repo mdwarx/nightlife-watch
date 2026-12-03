@@ -10,6 +10,7 @@ const assets = new Map([
   ['/ui.js',['dist/clasificacion/ui.js','text/javascript']], ['/clasificacion/model.js',['dist/clasificacion/model.js','text/javascript']], ['/model.js',['dist/clasificacion/model.js','text/javascript']],
   ['/inter.woff2',['node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','font/woff2']]
 ]);
+for(const id of ['pista','guardarropa','acceso'])assets.set('/escenas/'+id+'.mp4',['vigilancia/escenas/'+id+'.mp4','video/mp4']);
 const port = Number(process.env.LOCAL_PORT ?? 4184);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid local port');
 createServer(async(req,res)=>{
