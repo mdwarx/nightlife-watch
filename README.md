@@ -1,39 +1,16 @@
-# Nightlife Routing
+# Nightlife Watch
 
-Una duda sobre una mesa VIP y una petición para hablar en privado con seguridad pueden llegar al mismo buzón. Esta demo muestra cómo una sala o promotora puede distinguir esos casos y preparar una primera respuesta.
+Demo local de supervisión para salas de ocio nocturno. Muestra pista, guardarropa y acceso. Para cada cámara, un modelo visual describe dos fotogramas y OpenAI Decisions clasifica la observación. Cuando hay indicios de un incidente, el servidor entrega una captura de la escena, su hora y zona a la bandeja del puesto más cercano para revisión humana.
 
-[Ver el vídeo de la demo](https://nightlife-decision-engine.vercel.app/)
+## Probar la demo
 
-![Correo de ejemplo procesado en cuatro pasos: mensaje, asignación a Sala y seguridad con un 87 %, análisis de tono y borrador de respuesta.](docs/ejemplo-procesado.png)
+Con Node.js 26, ejecuta `npm ci`, copia `.env.example` a `.env`, configura `OPENAI_API_KEY` con acceso a Decisions y ejecuta `npm run dev`. Abre http://localhost:4184 y abre también uno de los puestos de seguridad. Selecciona una escena simulada o un vídeo local autorizado y pulsa **Iniciar supervisión**. El análisis consume API hasta que lo detengas. La simulación no fuerza la respuesta del modelo.
 
-En la captura, una asistente cuenta lo que le ocurrió en la sala y pide hablar en privado. El motor propone **Sala y seguridad** con un **87 %** para ese mensaje concreto. También señala fragmentos que ayudan a interpretar el tono y escribe un borrador que el equipo puede editar. La demo trabaja con el mensaje que introduces y deja el envío en manos del equipo.
+## Qué se prueba
 
-**¿Quieres probar este flujo con el buzón de tu sala?** Cuéntame qué consultas recibís y quién las atiende hoy. [Contactar por LinkedIn](https://www.linkedin.com/in/mdwarx)
+- Tres vistas con reproducción simultánea. El análisis toma pares de imágenes de cada zona por turnos. Durante los intervalos pueden pasar incidentes inadvertidos.
+- `gpt-4.1-mini` describe acciones visibles. `gpt-6-luna` recibe esa descripción en `/v1/decisions` y decide entre actividad normal, posible pelea, posible hostigamiento o revisión manual. Dos imágenes no bastan para determinar intenciones o afirmar que hubo humillación.
+- Los avisos llegan a bandejas locales separadas. La distancia se calcula sobre posiciones fijas de ejemplo. La captura muestra el contexto completo, sin identificación facial. Los resultados requieren revisión del personal.
+- El servidor solo escucha en loopback. Las bandejas son simuladas y accesibles a los usuarios del equipo local. No hay integración con cámaras IP, geolocalización del personal ni notificaciones a teléfonos reales. Solo las imágenes muestreadas salen hacia OpenAI. La bandeja en memoria muestra los últimos 15 minutos, con un máximo global de 30 avisos. Repeticiones de una misma clase y zona se agrupan durante un minuto.
 
-## Ejecutar en local
-
-Necesitas Node.js y npm (probado con Node.js 26). Para clasificar correos y generar borradores, tu cuenta de OpenAI debe tener acceso a los modelos y servicios descritos en la [documentación técnica](docs/funcionamiento.md). Las pruebas automatizadas se ejecutan sin clave.
-
-```sh
-npm ci
-cp .env.example .env
-```
-
-Introduce tu propia clave en la variable `OPENAI_API_KEY` de `.env` y ejecuta:
-
-```sh
-npm run dev
-```
-
-Abre [localhost:4173](http://localhost:4173/), selecciona «Grupo RRPP» o escribe un correo y pulsa «Clasificar email». Al terminar puedes editar el borrador. El sistema no envía correos.
-
-## Comprobar el proyecto
-
-- `npm run build` compila el servidor y la interfaz con TypeScript estricto.
-- `npm test` compila y ejecuta las pruebas de clasificación, validación y estimación de costes.
-
-## Datos y credenciales
-
-Al pulsar «Clasificar email», el servidor local transmite el mensaje a OpenAI para analizarlo y generar el borrador. Usa los ejemplos incluidos si quieres probar el flujo sin introducir datos personales. La clave se lee en el servidor desde el entorno. El repositorio incluye únicamente una plantilla de configuración vacía.
-
-Consulta [cómo funciona el flujo](docs/funcionamiento.md) para ver los modelos, la configuración, los costes y la distribución del código.
+La demo original de [Nightlife Routing](https://github.com/mdwarx/nightlife-routing) sigue disponible en `/correo`. Ejecuta `npm test` para compilar TypeScript estricto y comprobar el modelo y la asignación por zona. Licencia ISC.

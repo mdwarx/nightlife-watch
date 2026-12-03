@@ -1,10 +1,10 @@
 {
-  "name": "nightlife-routing",
+  "name": "nightlife-watch",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npm run build && node --test dist/clasificacion/test.js",
+    "test": "npm run build && node --test dist/clasificacion/test.js dist/vigilancia/test.js",
     "dev": "npm run build && node --env-file-if-exists=.env dist/server.js",
     "build": "tsc"
   },

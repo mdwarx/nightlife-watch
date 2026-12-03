@@ -1,20 +1,22 @@
+import {monitorRequest} from './vigilancia/monitor.js';
 import {pipeline} from 'node:stream/promises';
 import {estimatedCostUsd} from './clasificacion/cost.js';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {choices,emotions,isEmotion,parseAnswer,record} from './clasificacion/model.js';
 const assets = new Map([
-  ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
+  ['/', ['vigilancia/index.html','text/html']], ['/guardia',['vigilancia/index.html','text/html']], ['/monitor.css',['vigilancia/style.css','text/css']], ['/monitor.js',['dist/vigilancia/ui.js','text/javascript']], ['/zones.js',['dist/vigilancia/zones.js','text/javascript']], ['/correo', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
   ['/cost.js',['dist/clasificacion/cost.js','text/javascript']],
   ['/ui.js',['dist/clasificacion/ui.js','text/javascript']], ['/clasificacion/model.js',['dist/clasificacion/model.js','text/javascript']], ['/model.js',['dist/clasificacion/model.js','text/javascript']],
   ['/inter.woff2',['node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2','font/woff2']]
 ]);
-const port = Number(process.env.LOCAL_PORT ?? 4173);
+const port = Number(process.env.LOCAL_PORT ?? 4184);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid local port');
 createServer(async(req,res)=>{
   function reply(status:number,body:unknown){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify(body));}
   try {
     if(![`localhost:${port}`,`127.0.0.1:${port}`].includes(req.headers.host??'')) return reply(403,{});
+    if(await monitorRequest(req,res)) return;
     const asset=assets.get(req.url??'');
     if(req.method==='GET' && asset){
       const data=await readFile(asset[0]);
