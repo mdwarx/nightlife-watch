@@ -17,7 +17,7 @@ createServer(async(req,res)=>{
   try {
     if(![`localhost:${port}`,`127.0.0.1:${port}`].includes(req.headers.host??'')) return reply(403,{});
     if(await monitorRequest(req,res)) return;
-    const asset=assets.get(req.url??'');
+    const asset=assets.get((req.url??'').split('?')[0]);
     if(req.method==='GET' && asset){
       const data=await readFile(asset[0]);
       res.writeHead(200,{'Content-Type':asset[1],'X-Content-Type-Options':'nosniff'}).end(data);return;
